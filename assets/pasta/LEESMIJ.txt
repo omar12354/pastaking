@@ -1,7 +1,3 @@
-Zet hier de foto's van de echte pasta's neer (JPG), met precies deze namen:
-
-carbonara.jpg  alfredo.jpg  scampi.jpg  salmone.jpg
-pesto.jpg      mix.jpg      crispy.jpg  cajun.jpg
-
-Tip: vierkante foto, recht van bovenaf gefotografeerd, ca. 1000x1000 px.
-Ontbreekt een foto, dan toont de site automatisch de tekening.
+Deze WebP-bestanden zijn gegenereerde sfeerfoto’s. Vervang ze door
+vierkante foto's van de eigen gerechten en behoud de bestaande bestandsnamen.
+Pesto en Cajun hebben elk aparte beelden voor kip en garnalen.
