@@ -8,16 +8,16 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Fraunces:ital,wght@0,600;1,500&amp;family=Kaushan+Script&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#101228;
-  --navy-2:#171a36;
-  --board:#1d1f26;
-  --red:#dc443f;
+  --navy:#1a221c;
+  --navy-2:#26372b;
+  --board:#141a16;
+  --red:#c3423b;
   --red-dark:#b8322e;
   --cream:#f6f1e7;
-  --muted:#b9b9c2;
+  --muted:#d0d1c5;
   --yellow:#f6c945;
   --line:rgba(255,255,255,.09);
   --radius:14px;
@@ -42,9 +42,9 @@ button{font-family:inherit}
 .script{font-family:"Kaushan Script",cursive;font-weight:400}
 
 /* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(16,18,40,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(26,34,28,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.brand img{height:52px;width:auto}
+.brand img{height:56px;width:auto;filter:url(#logoEdges)}
 .nav ul{display:flex;list-style:none;gap:28px}
 .nav ul a{text-decoration:none;font-weight:600;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
 .nav ul a:hover{opacity:1;color:var(--red)}
@@ -66,41 +66,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(16,18,40,.86);backdrop-f
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
 .eyebrow{display:inline-block;background:var(--red);color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;padding:7px 16px;margin-bottom:22px}
 .hero h1{font-size:clamp(2.4rem,5.6vw,4.3rem);line-height:1.05;font-weight:800;margin-bottom:20px}
-.hero h1 .script{color:var(--red);font-size:1.12em;display:inline-block;transform:rotate(-3deg)}
+.hero h1 em{display:block;font:italic 500 1.18em/0.93 "Fraunces",Georgia,serif;color:#f0bb80}
 .hero p.lead{font-size:1.12rem;color:var(--muted);max-width:30em;margin-bottom:32px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
-.hero-stats strong{display:block;font-size:1.7rem;font-weight:800}
-.hero-stats span{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
-
-.hero-art{position:relative;display:grid;place-items:center;min-height:520px;perspective:900px}
-.hero-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(220,68,63,.28),transparent 65%);filter:blur(10px)}
-.hero-plate{
-  position:relative;width:min(420px,82vw);aspect-ratio:1;cursor:pointer;border:0;background:none;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;
-  filter:drop-shadow(0 34px 40px rgba(0,0,0,.6));
-}
-.hero-plate .spin{position:absolute;inset:0;animation:spin 90s linear infinite}
-.hero-plate img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.9) rotate(-25deg);transition:opacity .8s,transform 1s cubic-bezier(.2,1,.3,1)}
-.hero-plate img.active{opacity:1;transform:none}
-.hero-plate:hover .spin{animation-play-state:paused}
-.crown{position:absolute;top:-6%;left:50%;width:120px;transform:translateX(-50%) rotate(-8deg);animation:crown 4s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));pointer-events:none;z-index:2}
-@keyframes crown{50%{transform:translateX(-50%) translateY(-12px) rotate(4deg)}}
+.hero-art{position:relative;margin:0}
+.hero-photo{display:block;overflow:hidden;border-radius:26px;box-shadow:0 24px 60px #0006}
+.hero-photo img{width:100%;height:auto;aspect-ratio:1.13;object-fit:cover;transition:transform .65s ease}
+.hero-photo:hover img{transform:scale(1.045)}
+.hero-art figcaption{position:absolute;bottom:16px;left:16px;padding:7px 12px;border-radius:30px;background:#1a221c;color:var(--cream);font-size:.875rem}
 @keyframes spin{to{transform:rotate(360deg)}}
-.steam{position:absolute;top:2%;left:50%;width:160px;height:150px;transform:translateX(-50%);pointer-events:none;z-index:1}
-.steam path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:5;stroke-linecap:round;filter:blur(2.5px);animation:steam 3.6s ease-in infinite;opacity:0}
-.steam path:nth-child(2){animation-delay:1.2s}
-.steam path:nth-child(3){animation-delay:2.4s}
-@keyframes steam{0%{opacity:0;transform:translateY(30px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-40px) scaleX(1.3)}}
-.tap-hint{
-  position:absolute;bottom:4%;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;
-  background:var(--cream);color:var(--navy);font-weight:800;font-size:.85rem;padding:10px 18px;border-radius:999px;
-  box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:8px;align-items:center;pointer-events:none;
-}
-.tap-hint b{color:var(--red)}
-.tap-hint .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(220,68,63,.7);animation:ping 1.6s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 12px rgba(220,68,63,0)}100%{box-shadow:0 0 0 0 rgba(220,68,63,0)}}
-
 
 /* ---------- secties ---------- */
 section{padding:88px 0}
@@ -116,12 +90,12 @@ section{padding:88px 0}
 .size-switch button.active{background:var(--red);color:#fff}
 .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .dish{
-  position:relative;background:rgba(16,18,40,.72);border:1px solid var(--line);border-radius:var(--radius);
+  position:relative;background:rgba(26,34,28,.72);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px 22px 20px;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;
 }
 .dish:hover{transform:translateY(-6px);border-color:rgba(220,68,63,.6);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.dish .mini{margin:0 0 16px;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:var(--navy)}
-.dish .mini img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+.dish .mini{margin:-16px -18px 18px;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:var(--navy)}
+.dish .mini img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .dish:hover .mini img{transform:scale(1.05)}
 .dish h3{font-size:1.35rem;font-weight:800;margin-bottom:4px}
 .dish p{color:var(--muted);font-size:.9rem;flex:1;margin-bottom:10px}
@@ -145,8 +119,9 @@ section{padding:88px 0}
 
 /* ---------- PASTA LAB (inzoomen) ---------- */
 .lab{position:fixed;inset:0;z-index:100;display:grid;place-items:center;visibility:hidden;pointer-events:none}
+.lab:not(.open){display:none}
 .lab.open{visibility:visible;pointer-events:auto}
-.lab-bg{position:absolute;inset:0;background:radial-gradient(circle at 35% 50%,#1b1f45 0%,var(--navy) 55%,#07081a 100%);opacity:0;transition:opacity .45s}
+.lab-bg{position:absolute;inset:0;background:radial-gradient(circle at 35% 50%,#344838 0%,var(--navy) 55%,#0a100c 100%);opacity:0;transition:opacity .45s}
 .lab.open .lab-bg{opacity:1}
 .lab-close{position:absolute;top:18px;right:18px;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer;transition:.2s}
 .lab-close:hover{background:var(--red);transform:rotate(90deg)}
@@ -214,9 +189,9 @@ section{padding:88px 0}
 
 
 /* ---------- info ---------- */
-.band{background:linear-gradient(180deg,transparent,rgba(16,18,40,.6) 20%,rgba(16,18,40,.6) 80%,transparent)}
+.band{background:linear-gradient(180deg,transparent,rgba(26,34,28,.6) 20%,rgba(26,34,28,.6) 80%,transparent)}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;align-items:start}
-.card{background:rgba(16,18,40,.8);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card{background:rgba(26,34,28,.8);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
 .card h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card p{color:var(--muted)}
 .card p + p{margin-top:10px}
@@ -244,7 +219,7 @@ section{padding:88px 0}
 .stars{color:#f5a623;letter-spacing:2px;font-size:1.1rem;white-space:nowrap}
 .reviews-carousel{margin-top:32px;max-width:760px}
 .reviews-grid{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--radius);scrollbar-width:thin}
-.review{scroll-snap-align:start;background:rgba(16,18,40,.8);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,5vw,42px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.review{scroll-snap-align:start;background:rgba(26,34,28,.8);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,5vw,42px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .review blockquote{font-size:clamp(1.3rem,4vw,2rem);font-weight:700;line-height:1.35}
 .review figcaption{color:var(--muted);font-size:.95rem}
 .review-controls{display:flex;gap:12px;align-items:center;margin-top:16px}
@@ -256,15 +231,15 @@ section{padding:88px 0}
 /* ---------- over ons ---------- */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .about-card{background:var(--navy);border-radius:20px;padding:40px;border:1px solid var(--line)}
-.about-card img{width:70%;margin:0 auto}
-.usp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-.usp div{border-left:3px solid var(--red);padding-left:14px}
-.usp b{display:block;margin-bottom:2px}
-.usp span{color:var(--muted);font-size:.9rem}
+.about-card img{width:min(70%,245px);margin:0 auto;filter:url(#logoEdges)}
+
+
+
+
 
 /* ---------- socials ---------- */
 .socials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
-.social{display:flex;align-items:center;gap:16px;text-decoration:none;background:rgba(16,18,40,.75);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.2s}
+.social{display:flex;align-items:center;gap:16px;text-decoration:none;background:rgba(26,34,28,.75);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.2s}
 .social:hover{border-color:var(--red);transform:translateY(-3px)}
 .social svg{width:40px;height:40px;flex:none}
 .social small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
@@ -272,7 +247,7 @@ section{padding:88px 0}
 
 footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red);margin-top:40px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.foot img{height:90px}
+.foot img{height:90px;filter:url(#logoEdges)}
 .foot p{color:var(--muted);font-size:.85rem}
 .demo-badge{display:inline-block;margin-top:6px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.08);padding:4px 10px;border-radius:999px}
 
@@ -284,9 +259,7 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
 @media (max-width:900px){
   .hero-grid,.about-grid,.extras,.info-grid,.reviews-head{grid-template-columns:1fr}
   .hero{padding:28px 0 56px}
-  .hero-art{min-height:auto;padding:40px 0 30px;order:-1}
-  .hero-glow{width:340px;height:340px}
-  .crown{width:84px}
+  .hero-art{max-width:640px}
   .socials-grid{grid-template-columns:1fr}
   .nav ul{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);border-bottom:1px solid var(--line);display:none}
   .nav ul.open{display:flex}
@@ -307,8 +280,7 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
   .lab-info{transform:translateY(20px)}
 }
 @media (max-width:520px){
-  .usp{grid-template-columns:1fr}
-  .hero-stats{gap:22px}
+
   .size-switch button{padding:9px 16px}
   .hours li{font-size:.95rem}
 }
@@ -316,9 +288,37 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
   *{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+.hero{background:radial-gradient(ellipse at 82% 28%,#344838 0%,transparent 65%)}
+.hero h1{font-size:clamp(2.85rem,5.6vw,5.1rem);letter-spacing:-.06em}
+.sec-title{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.025em}
+.bar{margin-bottom:10px;padding:0;background:none;color:#f0bb80;font-size:.8rem;letter-spacing:.14em}
+.bar::before{content:none}
+.dish-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dish-options button{padding:7px 12px}
+.dish-options button[aria-pressed="true"]{background:#e8c496;color:#1a221c;border-color:#e8c496}
+.dish .peek{color:#e8c496}
+.dish .tag{z-index:2}
+.lens>img:first-child{transition:transform .45s ease}
+.lab.ingredient-crop .lens>img:first-child{transform:scale(1.38)}
+#reviews{background:linear-gradient(115deg,#27392d,#19231c)}
+.reviews-carousel{max-width:none}
+.reviews-grid{scrollbar-width:none}
+.review{min-width:0;min-height:180px;background:#f6f1e7;color:#1a221c}
+.review blockquote{font-family:Fraunces,Georgia,serif;font-weight:600}
+.review figcaption{color:#485449}
+.review-controls input{width:min(260px,100%);min-width:0;accent-color:#e8c496;cursor:pointer}
+.rating{text-decoration:none}
+:focus-visible{outline:2px solid #e8c496;outline-offset:4px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="logoEdges" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncA type="linear" slope="1.25" intercept="-.125"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
 
 <header>
   <div class="wrap nav">
@@ -342,36 +342,20 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="reveal">
-        <span class="eyebrow">Verse pasta · Jouw creatie</span>
-        <h1>Romig, rijk gevuld &amp; <span class="script">koninklijk</span> lekker.</h1>
-        <p class="lead">Bij The Pasta King draait alles om één ding: een flinke bak romige pasta, vers voor je klaargemaakt – precies zoals jij 'm wilt. Tik op een bak en zoom in op wat erin zit.</p>
+        <span class="eyebrow">Verse pasta in Amsterdam</span>
+        <h1>Jouw pasta-idee <em>komt tot leven.</em></h1>
+        <p class="lead">Extra zalm, meer pit of een combinatie die je zelf hebt bedacht? Vertel ons waar je zin in hebt. Bij The Pasta King maken we er jouw eigen pasta van.</p>
         <div class="cta">
           <a href="#menu" class="btn">Bekijk het menu</a>
           <a href="#info" class="btn ghost">Openingstijden &amp; adres</a>
         </div>
-        <div class="hero-stats">
-          <div><strong>8</strong><span>Pasta's</span></div>
-          <div><strong>2</strong><span>Formaten</span></div>
-          <div><strong>v.a. €10,95</strong><span>Per bak</span></div>
-        </div>
       </div>
-      <div class="hero-art" id="heroArt">
-        <div class="hero-glow"></div>
-        <svg class="steam" viewBox="0 0 160 150" aria-hidden="true">
-          <path d="M50 140c-14-20 14-34 0-56s12-36 2-60"/>
-          <path d="M82 140c-14-20 14-34 0-56s12-36 2-60"/>
-          <path d="M114 140c-14-20 14-34 0-56s12-36 2-60"/>
-        </svg>
-        <svg class="crown" viewBox="0 0 120 90" aria-hidden="true">
-          <g fill="none" stroke="#dc443f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M18 72 L10 22 L40 46 L60 12 L80 46 L110 22 L102 72 Z"/>
-            <path d="M22 84 H98"/>
-          </g>
-          <g fill="#dc443f"><circle cx="10" cy="18" r="6"/><circle cx="60" cy="8" r="6"/><circle cx="110" cy="18" r="6"/></g>
-        </svg>
-        <button class="hero-plate" id="heroPlate" aria-label="Zoom in op de pasta"><div class="spin" id="heroBowls"></div></button>
-        <div class="tap-hint"><span class="dot"></span>Tik op de pasta en zoom in</div>
-      </div>
+      <figure class="hero-art">
+        <a href="#menu" class="hero-photo">
+          <img src="assets/pasta/hero.webp" alt="Een vork met spaghetti boven een bord bolognese" width="360" height="360" fetchpriority="high">
+        </a>
+        <figcaption>Spaghetti bolognese</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -382,7 +366,7 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
         <div class="reveal">
           <span class="bar">Pasta's</span>
           <h2 class="sec-title">Het menu van de koning</h2>
-          <p class="sec-sub">Klik op een bak om in te zoomen op alle ingrediënten. Kies je formaat en zie meteen de prijs.</p>
+          <p class="sec-sub">Kies klein of groot voor de prijzen. Bij Pesto en Cajun kun je kiezen tussen kip en garnalen.</p>
         </div>
         <div class="size-switch reveal" role="tablist" aria-label="Formaat">
           <button class="active" data-size="klein" role="tab" aria-selected="true">Klein</button>
@@ -400,7 +384,7 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
         </div>
         <div class="note reveal">
           <span class="script">Tip van de King</span>
-          <h3>Jouw bak, jouw regels.</h3>
+          <h3>Geef je pasta je eigen draai.</h3>
           <p>Kies je favoriete pasta en geef ’m je eigen draai met extra’s. Zin in wat pit, extra crunch of een combinatie die je nog nooit hebt geprobeerd? Vertel ons wat je lekker vindt, dan denken we met je mee.</p>
         </div>
       </div>
@@ -412,15 +396,8 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
     <div class="wrap about-grid">
       <div class="reveal">
         <span class="bar">Over ons</span>
-        <h2 class="sec-title">Waar jouw <span class="script" style="color:var(--red)">fantasie</span> tot leven komt.</h2>
-        <p class="sec-sub">Bij The Pasta King ben jij de koning. Ons menu is de basis, maar wat er uiteindelijk in jouw bak belandt, bepaal jij. Extra zalm? Spinazie erbij? Kip én garnalen? Een flinke schep chili? Zeg het maar – wat jij wilt toevoegen, is mogelijk.</p>
-        <p class="sec-sub" style="margin-top:14px">Zo komt je fantasie tot leven in een bak die we vers voor je maken. Van je eerste keuze tot de laatste topping is het jouw eigen creatie.</p>
-        <div class="usp">
-          <div><b>Jij bepaalt</b><span>Wat je wilt toevoegen, kan.</span></div>
-          <div><b>Vers bereid</b><span>Elke bak wordt op bestelling gemaakt.</span></div>
-          <div><b>Klein of groot</b><span>Voor de kleine trek of de koningshonger.</span></div>
-          <div><b>Huisgemaakte roomsaus</b><span>De basis van bijna al onze pasta's.</span></div>
-        </div>
+        <h2 class="sec-title">Van jouw idee naar jouw pasta</h2>
+        <p class="sec-sub">Ons menu is het begin. Wil je extra zalm, spinazie of juist kip én garnalen? Vertel ons wat je graag in je pasta wilt. We denken met je mee en maken jouw combinatie vers voor je klaar.</p>
       </div>
       <div class="about-card reveal"><img src="assets/logo-transparant.png" alt=""></div>
     </div>
@@ -462,10 +439,10 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
         <div class="reveal">
           <span class="bar">Reviews</span>
           <h2 class="sec-title">Wat onze gasten zeggen</h2>
-          <p class="sec-sub">Een paar reacties van klanten op Thuisbezorgd. Zelf bij de King gegeten? Deel je ervaring op Google.</p>
+          <p class="sec-sub">Uitgelichte reacties van klanten op Thuisbezorgd.</p>
         </div>
         <a class="rating" href="https://www.the-pastaking.nl/review" target="_blank" rel="noopener">
-          <span class="num">4,5</span><span><span class="stars" aria-hidden="true">★★★★★</span><small>Uit 17 beoordelingen op Thuisbezorgd</small></span>
+          <span class="num">4,5</span><span><span class="stars" aria-hidden="true">★★★★<span style="color:#9e8261">½</span></span><small>Uit 17 beoordelingen op Thuisbezorgd</small></span>
         </a>
       </div>
       <div class="reviews-carousel" role="region" aria-label="Klantreviews">
@@ -474,17 +451,17 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
           <figure class="review"><blockquote>“Lekker”</blockquote><figcaption>Tico · 17 oktober 2026</figcaption></figure>
           <figure class="review"><blockquote>“Heerlijk!!”</blockquote><figcaption>R · 26 september 2026</figcaption></figure>
           <figure class="review"><blockquote>“Top en op tijd!”</blockquote><figcaption>C · 16 september 2026</figcaption></figure>
-          <figure class="review"><blockquote>“Vorige keer was het lekkerder”</blockquote><figcaption>G · 13 juni 2026</figcaption></figure>
+          <figure class="review"><blockquote>“goeie portie voor een kleine!”</blockquote><figcaption>elma · 28 mei 2026</figcaption></figure>
         </div>
         <div class="review-controls">
           <button type="button" id="prevReview" aria-label="Vorige review" aria-controls="reviewsGrid">‹</button>
+          <input type="range" id="reviewSlider" min="1" max="5" value="1" aria-label="Kies een review" aria-controls="reviewsGrid">
           <output id="reviewPosition" aria-label="Reviewpositie">1 / 5</output>
           <button type="button" id="nextReview" aria-label="Volgende review" aria-controls="reviewsGrid">›</button>
         </div>
       </div>
       <div class="reviews-cta">
-        <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJpe9dTNILxkcRhI5IP_ZDIe8" target="_blank" rel="noopener">Schrijf een Google-review</a>
-        <a class="btn ghost" href="https://search.google.com/local/reviews?placeid=ChIJ1UqXWesLxkcRnKKjUcogRyc" target="_blank" rel="noopener">Bekijk Google-reviews</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Pastaking%2C%20Johan%20Cruijff%20Boulevard%20300%2C%201101%20DS%20Amsterdam" target="_blank" rel="noopener">Bekijk reviews op Google Maps</a>
       </div>
     </div>
   </section>
@@ -542,7 +519,7 @@ footer{background:var(--navy);padding:48px 0 32px;border-top:4px solid var(--red
       <div class="ings" id="ings"></div>
     </div>
     <div class="lab-info">
-      <span class="eyebrow">Kijk in de bak</span>
+      <span class="eyebrow">Ontdek de ingrediënten</span>
       <h2 id="labName"></h2>
       <p class="desc" id="labDesc"></p>
       <div class="progress" id="progress"></div>
@@ -578,12 +555,14 @@ const INFO = {
 
 /* ================== DATA ================== */
 const ING = {
+  tomatensaus: {name:'Tomatensaus', desc:'De basis van de bolognese.', closeup:false},
+  rundergehakt: {name:'Rundergehakt', desc:'Rundergehakt in de tomatensaus.', closeup:false},
   pasta:    {name:'Pasta',            desc:'Een flinke berg pasta: de troon waar alles op rust.'},
   room:     {name:'Roomsaus',         desc:'Romig, rijk en fluweelzacht: de saus die bijna al onze pasta\'s koninklijk maakt.'},
   pesto:    {name:'Pesto',            desc:'Frisse groene pesto, vol kruidige smaak.'},
   spek:     {name:'Spek',             desc:'Gebakken spekjes: zout, rokerig en onweerstaanbaar.'},
   kip:      {name:'Kipfilet',         desc:'Malse stukjes kipfilet die de saus helemaal opnemen.'},
-  garnalen: {name:'Garnalen',         desc:'Sappige garnalen voor een vleugje zee in je bak.'},
+  garnalen: {name:'Garnalen',         desc:'Sappige garnalen voor een zeezoute toets.'},
   zalm:     {name:'Zalm',             desc:'Zachte stukjes zalm: rijk, romig en vol smaak.'},
   tomaat:   {name:'Cherrytomaatjes',  desc:'Zoete cherrytomaatjes die fris openspringen.'},
   spinazie: {name:'Spinazie',         desc:'Spinazie, net geslonken in de warme pasta.'},
@@ -598,6 +577,7 @@ const PASTAS = [
   {id:'scampi', name:'Scampi', desc:'Roomsaus en garnalen', klein:12.95, groot:15.95, sauce:'room', tops:['garnalen']},
   {id:'salmone', name:'Salmone', desc:'Roomsaus en zalm', klein:12.95, groot:15.95, sauce:'room', tops:['zalm']},
   {id:'pesto', name:'Pesto', desc:'Cherrytomaatjes, spinazie en kip of garnalen', klein:14.95, groot:17.95, sauce:'pesto', tops:['tomaat','spinazie','PROT'], choice:true},
+  {id:'bolognese', name:'Spaghetti bolognese', desc:'Tomatensaus en rundergehakt', klein:14.95, groot:17.95, sauce:'tomatensaus', tops:['rundergehakt']},
   {id:'mix', name:'Mix', desc:'Roomsaus, garnalen en zalm', klein:15.95, groot:18.95, sauce:'room', tops:['garnalen','zalm'], tag:'Royal'},
   {id:'crispy', name:'Crispy chicken', desc:'Roomsaus, kipfilet en crispy chicken', klein:15.95, groot:18.95, sauce:'room', tops:['kip','crispy'], tag:'Populair'},
   {id:'cajun', name:'Cajun', desc:'Roomsaus, paprika, rookworst, kipfilet of garnalen', klein:15.95, groot:18.95, sauce:'room', tops:['paprika','rookworst','PROT','cajun'], choice:true},
@@ -639,6 +619,8 @@ function iconSVG(id){
   if (id === 'pasta') inner = `<g fill="none" stroke-linecap="round">${[[-7,-3,7,-3],[-8,1,8,0],[-6,5,6,4]].map(([a,b,c,d]) =>
       `<path d="M${a},${b} Q0,${b-7} ${c},${d}" stroke="#c8901f" stroke-width="3.6"/><path d="M${a},${b} Q0,${b-7} ${c},${d}" stroke="#ffd66b" stroke-width="2.2"/>`).join('')}</g>`;
   else if (id === 'room') inner = `<path d="M0,-9 C5,-3 8,1 8,4 A8 8 0 0 1 -8,4 C-8,1 -5,-3 0,-9Z" fill="#fff6dc" stroke="#d8c08a" stroke-width="1"/><ellipse cx="-2.5" cy="2" rx="1.6" ry="2.4" fill="#fff" opacity=".9"/>`;
+  else if (id === 'tomatensaus') inner = SHAPES.tomaat();
+  else if (id === 'rundergehakt') inner = '<g fill="#9b5633"><circle cx="-4" cy="-2" r="3"/><circle cx="3" cy="3" r="4"/><circle cx="4" cy="-5" r="2"/></g>';
   else if (id === 'pesto') inner = `<path d="M0,-9 C5,-3 8,1 8,4 A8 8 0 0 1 -8,4 C-8,1 -5,-3 0,-9Z" fill="#5f9a2f" stroke="#3d6b1c" stroke-width="1"/><ellipse cx="-2.5" cy="2" rx="1.6" ry="2.4" fill="#a8d67a" opacity=".8"/>`;
   else if (id === 'cajun') { const R = rng('icon'); inner = Array.from({length:14}, () => `<g transform="translate(${f((R()-.5)*14)} ${f((R()-.5)*14)}) scale(1.3)">${SHAPES.cajun(R)}</g>`).join(''); }
   else inner = `<g transform="scale(1.15)">${SHAPES[id](rng(id))}</g>`;
@@ -648,41 +630,23 @@ function iconSVG(id){
 /* ================== PASTAFOTO'S ================== */
 const photoKey = (dish, protein = 'kip') => dish.choice ? dish.id + '-' + protein : dish.id;
 function dishPhoto(dish, protein, {className = '', loading = 'eager', alt = ''} = {}){
-  return `<img src="assets/pasta/${photoKey(dish, protein)}.webp" width="384" height="384" alt="${alt}" class="${className}" loading="${loading}">`;
+  return `<img src="assets/pasta/${photoKey(dish, protein)}.webp" width="360" height="360" alt="${alt}" class="${className}" loading="${loading}">`;
 }
-
-
-/* ================== HERO ================== */
-const heroBowls = $('#heroBowls');
-heroBowls.innerHTML = PASTAS.map((d, i) => dishPhoto(d, 'kip', {className:i ? '' : 'active'})).join('');
-let heroI = 0;
-if (!reduced) setInterval(() => {
-  if ($('#lab').classList.contains('open')) return;
-  heroBowls.children[heroI].classList.remove('active');
-  heroI = (heroI + 1) % PASTAS.length;
-  heroBowls.children[heroI].classList.add('active');
-}, 3600);
-$('#heroPlate').onclick = () => openLab(PASTAS[heroI].id);
-const heroArt = $('#heroArt');
-heroArt.addEventListener('pointermove', e => {
-  const r = heroArt.getBoundingClientRect();
-  const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
-  $('#heroPlate').style.setProperty('--ry', (x*18) + 'deg'); $('#heroPlate').style.setProperty('--rx', (-y*18) + 'deg');
-});
-heroArt.addEventListener('pointerleave', () => { $('#heroPlate').style.setProperty('--ry','0deg'); $('#heroPlate').style.setProperty('--rx','0deg'); });
 
 
 /* ================== MENU ================== */
 let size = 'klein';
+const menuProtein = {};
 const grid = $('#menuGrid');
 function renderMenu(){
   grid.innerHTML = PASTAS.map(p => `
     <article class="dish" data-open="${p.id}" tabindex="0" aria-label="${p.name}, bekijk ingrediënten">
       ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
-      <div class="mini">${dishPhoto(p, 'kip', {loading:'lazy'})}</div>
+      <div class="mini">${dishPhoto(p, menuProtein[p.id], {loading:'lazy'})}</div>
       <h3>${p.name}</h3>
       <p>${p.desc}</p>
-      <span class="peek">🔍 Zoom in op ingrediënten</span>
+      ${p.choice ? `<div class="dish-options" role="group" aria-label="${p.name}: kip of garnalen">${['kip','garnalen'].map(v => `<button type="button" class="chip" data-menu-protein="${v}" aria-pressed="${v === (menuProtein[p.id] || 'kip')}">${v === 'kip' ? 'Kip' : 'Garnalen'}</button>`).join('')}</div>` : ''}
+      <span class="peek">Bekijk ingrediënten</span>
       <div class="row">
         <span class="price">${priceHTML(p[size])}</span>
         <small>${size === 'klein' ? 'Klein' : 'Groot'}</small>
@@ -696,26 +660,40 @@ document.querySelectorAll('.menu-head .size-switch button').forEach(b => b.oncli
 });
 renderMenu();
 grid.addEventListener('click', e => {
-  const card = e.target.closest('[data-open]'); if (card) openLab(card.dataset.open);
+  const card = e.target.closest('[data-open]');
+  if (!card) return;
+  const option = e.target.closest('[data-menu-protein]');
+  const id = card.dataset.open;
+  if (!option){
+    openLab(id, menuProtein[id]);
+    return;
+  }
+  menuProtein[id] = option.dataset.menuProtein;
+  const dish = PASTAS.find(p => p.id === id);
+  card.querySelector('.mini').innerHTML = dishPhoto(dish, menuProtein[id]);
+  card.querySelectorAll('[data-menu-protein]').forEach(button => button.setAttribute('aria-pressed', String(button === option)));
 });
-grid.addEventListener('keydown', e => { const c = e.target.closest('[data-open]'); if (c && (e.key === 'Enter' || e.key === ' ') && e.target === c){ e.preventDefault(); openLab(c.dataset.open); }});
+grid.addEventListener('keydown', e => { const c = e.target.closest('[data-open]'); if (c && (e.key === 'Enter' || e.key === ' ') && e.target === c){ e.preventDefault(); openLab(c.dataset.open, menuProtein[c.dataset.open]); }});
 $('#extrasList').innerHTML = EXTRAS.map(e => `<li><span>${e.name}</span><span class="dots"></span><b>${priceHTML(e.price)}</b></li>`).join('');
 
 /* ================== PASTA LAB ================== */
 const lab = $('#lab'), lens = $('#lens'), ingsEl = $('#ings');
 const L = {dish:null, prot:'kip', size:'klein', list:[], cur:-1, timer:null, autoTour:null, touring:false};
 
-function openLab(id){
+let labTrigger;
+function openLab(id, prot = 'kip'){
   const d = PASTAS.find(p => p.id === id);
-  Object.assign(L, {dish:d, prot:'kip', size});
+  labTrigger = document.activeElement;
+  Object.assign(L, {dish:d, prot, size});
   $('#labName').textContent = d.name;
   $('#labDesc').textContent = d.desc + '.';
   $('#labProteinRow').hidden = !d.choice;
   document.querySelectorAll('#labSize button').forEach(b => b.classList.toggle('active', b.dataset.size === L.size));
-  buildLab();
   lab.classList.add('open'); lab.setAttribute('aria-hidden','false');
+  buildLab();
   document.documentElement.classList.add('locked');
-  setTimeout(() => lab.classList.add('burst'), 380);
+  if (reduced) lab.classList.add('burst');
+  else setTimeout(() => { if (lab.classList.contains('open')) lab.classList.add('burst'); }, 380);
   if (!reduced) L.autoTour = setTimeout(startTour, 1300);
   $('#labClose').focus({preventScroll:true});
 }
@@ -723,11 +701,12 @@ function closeLab(){
   stopTour(); overview();
   lab.classList.remove('burst','zoomed','open'); lab.setAttribute('aria-hidden','true');
   document.documentElement.classList.remove('locked');
+  labTrigger?.focus({preventScroll:true});
 }
 function buildLab(){
   const d = L.dish;
   L.list = ingList(d, L.prot);
-  lens.innerHTML = dishPhoto(d, L.prot, {alt:d.name}) + L.list.map(k =>
+  lens.innerHTML = dishPhoto(d, L.prot, {alt:d.name}) + L.list.filter(k => ING[k].closeup !== false).map(k =>
     `<img class="ingredient-photo" data-photo="${k}" src="assets/ingredients/${k}.webp" alt="${ING[k].name}" aria-hidden="true" decoding="async">`
   ).join('');
   overview();
@@ -756,6 +735,7 @@ function focusIng(i){
   $('#focusLabel').textContent = ING[k].name;
   [...ingsEl.children].forEach((el, j) => el.classList.toggle('on', j === i));
   showDetail(k);
+  if (!photo){ lab.classList.add('ingredient-crop', 'zoomed'); return; }
   photo.decode().then(() => {
     if (L.cur !== i || !lens.contains(photo)) return;
     lens.firstElementChild.setAttribute('aria-hidden', 'true');
@@ -773,7 +753,7 @@ function clearIngredientPhoto(){
     active.setAttribute('aria-hidden', 'true');
   }
   lens.firstElementChild?.removeAttribute('aria-hidden');
-  lab.classList.remove('zoomed');
+  lab.classList.remove('zoomed', 'ingredient-crop');
 }
 function overview(){
   L.cur = -1;
@@ -826,6 +806,7 @@ addEventListener('keydown', e => {
 $('#labProtein').addEventListener('click', e => {
   const c = e.target.closest('[data-prot]'); if (!c) return;
   stopTour(); L.prot = c.dataset.prot; buildLab(); lab.classList.add('burst');
+  $('#labProtein').querySelector('[data-prot="' + L.prot + '"]').focus({preventScroll:true});
 });
 $('#labSize').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -852,7 +833,7 @@ function renderInfo(){
   $('#infoList').innerHTML = [
     `<li><span class="ic">📍</span><div><b>Adres</b><span>${INFO.adres ? esc(INFO.adres) : '<span class="todo">volgt binnenkort</span>'}</span></div></li>`,
     INFO.telefoon ? `<li><span class="ic">📞</span><div><b>Telefoon</b><span><a href="tel:${INFO.telefoon.replace(/[^\d+]/g,'')}">${esc(INFO.telefoon)}</a></span></div></li>` : '',
-    `<li><span class="ic">🍝</span><div><b>Menu</b><span>8 pasta's, klein of groot – en alles wat je wilt toevoegen.</span></div></li>`,
+    `<li><span class="ic">🍝</span><div><b>Menu</b><span>Negen pasta’s, klein of groot, met extra’s naar keuze.</span></div></li>`,
   ].join('');
   if (INFO.adres){
     const m = $('#map'); m.hidden = false;
@@ -874,19 +855,24 @@ renderInfo();
 const reviewTrack = $('#reviewsGrid');
 const reviewCount = reviewTrack.children.length;
 let reviewIndex = 0;
-function slideReview(direction){
-  reviewIndex = (reviewIndex + direction + reviewCount) % reviewCount;
+const reviewSlider = $('#reviewSlider');
+function showReview(index){
+  reviewIndex = (index + reviewCount) % reviewCount;
+  reviewSlider.value = reviewIndex + 1;
+  $('#reviewPosition').value = `${reviewIndex + 1} / ${reviewCount}`;
   reviewTrack.scrollTo({left: reviewIndex * reviewTrack.clientWidth, behavior: reduced ? 'instant' : 'smooth'});
 }
-$('#prevReview').onclick = () => slideReview(-1);
-$('#nextReview').onclick = () => slideReview(1);
+$('#prevReview').onclick = () => showReview(reviewIndex - 1);
+$('#nextReview').onclick = () => showReview(reviewIndex + 1);
+reviewSlider.addEventListener('input', () => showReview(Number(reviewSlider.value) - 1));
 reviewTrack.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
-  slideReview(event.key === 'ArrowLeft' ? -1 : 1);
+  showReview(reviewIndex + (event.key === 'ArrowLeft' ? -1 : 1));
 });
 reviewTrack.addEventListener('scrollend', () => {
   reviewIndex = Math.round(reviewTrack.scrollLeft / reviewTrack.clientWidth);
+  reviewSlider.value = reviewIndex + 1;
   $('#reviewPosition').value = `${reviewIndex + 1} / ${reviewCount}`;
 });
 
