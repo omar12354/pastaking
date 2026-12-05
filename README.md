@@ -1,10 +1,7 @@
-# The Pasta King – demo website
+# The Pasta King
 
-Statische demo website in de huisstijl van The Pasta King (krijtbord, rode balken, Montserrat + script-accent).
+Statische informatiesite met het menu, ingrediënten, praktische informatie en klantreviews. Open `index.html` rechtstreeks in de browser.
 
-- `index.html` – volledige site (menu met klein/groot-schakelaar, bak-samensteller met winkelmand, over ons, socials)
-- `assets/` – logo (origineel + transparante versie) en de originele menukaart
+De openingstijden voor bezorging komen van [de contactpagina](https://www.the-pastaking.nl/contact). Het adres en de uren staan in `INFO` in `index.html`. De slider toont een selectie uit [de beoordelingen op Thuisbezorgd](https://www.the-pastaking.nl/review) en linkt daarnaast naar Google.
 
-Openen: dubbelklik `index.html`, of `python3 -m http.server` en ga naar http://localhost:8000.
-
-Let op: dit is een demo. Afrekenen plaatst geen echte bestelling; adres en openingstijden zijn nog niet ingevuld.
+De menu- en sfeerfoto’s in `assets/pasta/` zijn gemaakt op basis van de aangeleverde beelden. De close-ups voor de ingrediëntentour staan in `assets/ingredients/`.
