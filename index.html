@@ -352,7 +352,9 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
 .rcard .q::before{content:"“";display:block;font-size:2em;line-height:.6;color:#b08a55;margin-bottom:6px}
 .rcard footer{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:.88rem;color:#4b4f47}
 .rcard footer b{color:var(--ink)}
-.rcard .st{color:#c4892f;letter-spacing:2px}
+.rcard .st{color:#c4892f;letter-spacing:2px;margin-right:8px}
+.rcard .src{white-space:nowrap;font-weight:600;color:var(--ink)}
+.rcard .q.long{font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.2}
 .stack-ui{display:flex;align-items:center;gap:16px;margin-top:50px}
 
 /* ---------- SOCIALS & FOOTER ---------- */
@@ -636,7 +638,7 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
           <b>4,5</b>
           <div><span class="st" aria-hidden="true">★★★★<span style="opacity:.4">★</span></span><small><a data-tb target="_blank" rel="noopener">uit 17 beoordelingen op Thuisbezorgd ↗</a></small></div>
         </div>
-        <p class="lead">Ook bij de King gegeten? We horen graag wat je ervan vond.</p>
+        <p class="lead">Een greep uit de reviews op Google en Thuisbezorgd. Ook bij de King gegeten? We horen graag wat je ervan vond.</p>
         <div class="rev-cta">
           <a class="btn" id="writeReview" target="_blank" rel="noopener">★ Schrijf een review</a>
           <a class="btn line" id="readReviews" target="_blank" rel="noopener">Reviews op Google</a>
@@ -718,13 +720,18 @@ const INFO = {
 const GOOGLE = {
   placeId: 'ChIJ1UqXWesLxkcRnKKjUcogRyc',
   schrijfReview: 'https://search.google.com/local/writereview?placeid=ChIJpe9dTNILxkcRhI5IP_ZDIe8',
+  maps: 'https://maps.app.goo.gl/pfcpptgb13M9C3c89',   // jullie pagina op Google Maps (reviews, foto's, route)
 };
-const REVIEWS = [
-  {tekst:'Heerlijk!!', naam:'R', datum:'26 september 2026'},
-  {tekst:'Top en op tijd!', naam:'C', datum:'16 september 2026'},
-  {tekst:'Goeie portie voor een kleine!', naam:'elma', datum:'28 mei 2026'},
-  {tekst:'Delicious', naam:'M', datum:'4 november 2026'},
-  {tekst:'Lekker', naam:'Tico', datum:'17 oktober 2026'},
+const REVIEWS = [  // bron: 'google' of 'thuisbezorgd'
+  {tekst:'Echt goed eten! Ietwat aan de prijzige kant, maar dan krijg je ook een flinke portie.', naam:'Tijl', datum:'december 2026', bron:'google'},
+  {tekst:'Echt heerlijke pasta, precies goed formaat en je kan echt merken dat het met liefde is gemaakt. Top zaak!', naam:'Beau', datum:'november 2026', bron:'google'},
+  {tekst:'Beste pasta die ik in jaren heb gegeten, alles echt op zijn plaats. Keep going Champ!', naam:'Fame C.', datum:'november 2026', bron:'google'},
+  {tekst:'Ik ben jaren vaste klant, het is altijd top.', naam:'C.J.', datum:'november 2026', bron:'google'},
+  {tekst:'Heerlijk eten, vriendelijke medewerkers.', naam:'Karin', datum:'november 2026', bron:'google'},
+  {tekst:'Hele goede service en heerlijk eten!!', naam:'GXR', datum:'november 2026', bron:'google'},
+  {tekst:'Pasta is heel lekker, ik ga vaker langs.', naam:'Shyno', datum:'november 2026', bron:'google'},
+  {tekst:'Goeie portie voor een kleine!', naam:'elma', datum:'mei 2026', bron:'thuisbezorgd'},
+  {tekst:'Top en op tijd!', naam:'C', datum:'september 2026', bron:'thuisbezorgd'},
 ];
 
 /* ================== MENU-DATA ================== */
@@ -1177,7 +1184,7 @@ addEventListener('keydown', e => {
 
 /* ================== REVIEWS: kaartenstapel ================== */
 const stack = $('#stack');
-stack.innerHTML = REVIEWS.map(r => `<figure class="rcard"><blockquote class="q">${esc(r.tekst)}</blockquote><footer><span><b>${esc(r.naam)}</b> · ${esc(r.datum)}</span><span class="st" aria-label="Thuisbezorgd-review">★★★★★</span></footer></figure>`).join('');
+stack.innerHTML = REVIEWS.map(r => `<figure class="rcard"><blockquote class="q${r.tekst.length > 48 ? ' long' : ''}">${esc(r.tekst)}</blockquote><footer><span><b>${esc(r.naam)}</b> · ${esc(r.datum)}</span><span class="src"><span class="st" aria-hidden="true">★★★★★</span>${r.bron === 'google' ? 'Google' : 'Thuisbezorgd'}</span></footer></figure>`).join('');
 const cards = $$('.rcard', stack);
 let rTop = 0;
 function layoutStack(){
@@ -1209,7 +1216,7 @@ stack.addEventListener('keydown', e => { if (e.key === 'ArrowRight') flick(1); i
 })();
 layoutStack();
 $('#writeReview').href = GOOGLE.schrijfReview;
-$('#readReviews').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`The Pastaking, ${INFO.adres}, ${INFO.plaats}`) + '&query_place_id=' + GOOGLE.placeId;
+$('#readReviews').href = GOOGLE.maps;
 $$('[data-tb]').forEach(a => a.href = INFO.thuisbezorgd);
 
 
