@@ -7,7 +7,7 @@ Open `index.html` rechtstreeks in de browser of via `python3 -m http.server`.
 - **Hero als scroll-verhaal** – het bord schuift naar het midden, draait mee met je scroll en er verschijnen korte teksten.
 - **Menucarrousel** – veeg of klik door alle borden, kies kip of garnalen en klein of groot.
 - **Ingrediënten-venster** – tik op een pasta voor alle ingrediënten, prijzen en opties (zonder zoom-effecten).
-- **"Zo wordt het jóúw pasta"** – onder Over ons bouwt de pasta zich stap voor stap op terwijl je scrolt.
+- **"Zo wordt het jóúw pasta"** – onder Over ons bouwt de pasta zich één keer stap voor stap op zodra je er bent (met knop "Opnieuw afspelen").
 - Volledige menukaart, extra's, Tip van de King, over ons, openingstijden (met "nu open"), kaart, reviews en socials.
 
 ## Gegevens aanpassen

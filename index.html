@@ -240,10 +240,17 @@ section{position:relative}
 .stats span{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
 
 /* ---------- OVER ONS: bouw je pasta (scroll-verhaal) ---------- */
-.story{position:relative;height:440vh}
-.story-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;align-items:center}
+.story{position:relative;padding:clamp(40px,6vw,90px) 0 clamp(90px,12vw,160px)}
+.story-stage{position:relative;display:grid;align-items:center}
+.replay{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .6s,color .3s}
+.replay.show{opacity:1;pointer-events:auto}
+.replay:hover{color:var(--gold)}
+.replay svg{width:15px;height:15px}
 .story-grid{width:var(--wrap);margin-inline:auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .story-head{margin-bottom:34px}
+.story-head-m{display:none}
+.score small a{text-decoration-color:rgba(244,236,223,.3);text-underline-offset:3px}
+.score small a:hover{color:var(--gold)}
 .story-head h2{margin-top:18px}
 .steps{position:relative;min-height:250px}
 .step{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(22px);transition:opacity .55s var(--ease),transform .8s var(--ease-out);pointer-events:none}
@@ -388,10 +395,10 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
   .ci{width:min(66vw,400px);margin:calc(min(66vw,400px) / -2) 0 0 calc(min(66vw,400px) / -2)}
   .dish-info{min-height:0;margin-top:20px}
   .card-menu,.reviews-grid{grid-template-columns:1fr}
-  .story{height:460vh}
-  .story-grid{grid-template-columns:1fr;gap:0;align-content:center;height:100%;padding:84px 0 24px}
+  .story-grid{grid-template-columns:1fr;gap:0}
   .story-text{order:2}
-  .story-head{display:none}
+  .story-text .story-head{display:none}
+  .story-head-m{display:block!important;margin-bottom:26px}
   .build{width:min(84vw,46svh,460px);margin-bottom:22px}
   .steps{min-height:220px}
   .step h3{font-size:1.9rem}
@@ -422,7 +429,7 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
-  .hero,.story{height:auto}
+  .hero{height:auto}
   .hero-stage{position:relative;height:100svh}
   .h-says,.h-dim,.h-veil{display:none}
   .story-stage{position:relative;height:auto;padding:60px 0}
@@ -486,7 +493,7 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
         </div>
         <div class="hero-meta fade-up d3">
           <div><b>9</b>pasta's, klein of groot</div>
-          <div><b>4,5 <span class="stars">★</span></b>op Thuisbezorgd</div>
+          <a data-tb target="_blank" rel="noopener" style="text-decoration:none"><b>4,5 <span class="stars">★</span></b>op Thuisbezorgd</a>
           <div><b id="heroToday">14:00 – 21:45</b><span id="heroTodayLbl">vandaag</span></div>
         </div>
       </div>
@@ -559,6 +566,7 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
 
   <section class="story" id="story" aria-label="Zo maak je jouw pasta">
     <div class="story-stage">
+      <div class="story-head story-head-m wrap"><span class="kicker">Jouw creatie</span><h2 class="h-l">Zo wordt het <em>jóúw</em> pasta</h2></div>
       <div class="story-grid">
         <div class="story-text">
           <div class="story-head">
@@ -573,6 +581,7 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
             <div class="step"><span class="no">05 · Klaar</span><h3>Jouw <em style="font-style:italic;color:var(--gold)">creatie</em>, op je bord.</h3><p>Geen pasta van de lopende band, maar precies wat jij in gedachten had.</p><div class="chips keep"><a href="#menu" class="btn sm" style="margin-top:4px">Bekijk het menu</a></div></div>
           </div>
           <div class="sbar" id="sbar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          <button type="button" class="replay" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Opnieuw afspelen</button>
         </div>
         <div class="build" id="build" aria-hidden="true">
           <span class="orb" style="width:54%;height:54%"></span>
@@ -625,7 +634,7 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
         <h2 class="h-l" style="margin-top:20px">Wat onze gasten <em>zeggen</em></h2>
         <div class="score">
           <b>4,5</b>
-          <div><span class="st" aria-hidden="true">★★★★<span style="opacity:.4">★</span></span><small>uit 17 beoordelingen op Thuisbezorgd</small></div>
+          <div><span class="st" aria-hidden="true">★★★★<span style="opacity:.4">★</span></span><small><a data-tb target="_blank" rel="noopener">uit 17 beoordelingen op Thuisbezorgd ↗</a></small></div>
         </div>
         <p class="lead">Ook bij de King gegeten? We horen graag wat je ervan vond.</p>
         <div class="rev-cta">
@@ -658,7 +667,7 @@ a.order:hover{background:rgba(244,236,223,.07);transform:translateY(-3px)}
         <li><a class="soc" href="https://www.tiktok.com/@thepastkingg" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.12V9.66a5.7 5.7 0 0 0-.77-.05 5.69 5.69 0 1 0 5.68 5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg>
           <span class="name">@thepastkingg</span><small>TikTok ↗</small></a></li>
-        <li><a class="soc" href="https://www.instagram.com/thepastaking_" target="_blank" rel="noopener">
+        <li><a class="soc" href="https://www.instagram.com/thepastaking_/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
           <span class="name">thepastaking_</span><small>Instagram ↗</small></a></li>
         <li><a class="soc" href="https://www.snapchat.com/add/thepastaking1" target="_blank" rel="noopener">
@@ -838,7 +847,7 @@ function renderInfo(){
   const full = `${INFO.adres}, ${INFO.plaats}`;
   $('#addr').textContent = INFO.adres;
   $('#addrSub').textContent = INFO.plaats;
-  $('#routeBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('The Pastaking, ' + full);
+  $('#routeBtn').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('The Pastaking, ' + full) + '&destination_place_id=' + GOOGLE.placeId;
   $('#footAddr').innerHTML = `${esc(INFO.adres)}<br>${esc(INFO.plaats)}`;
   const same = DAGEN.every(([k]) => JSON.stringify(INFO.tijden[k]) === JSON.stringify(INFO.tijden.ma));
   $('#footHours').innerHTML = same && Array.isArray(INFO.tijden.ma) ? `Elke dag<br>${INFO.tijden.ma[0]} – ${INFO.tijden.ma[1]}` : DAGEN.map(([k, n]) => `${n.slice(0, 2)} ${Array.isArray(INFO.tijden[k]) ? INFO.tijden[k].join('–') : 'gesloten'}`).join('<br>');
@@ -865,7 +874,7 @@ setInterval(renderInfo, 60000);
    huidige waarde daar zacht naartoe. Alleen transform/opacity, geen
    CSS-transities op dezelfde eigenschappen → geen haperingen. */
 const progressOf = el => { const r = el.getBoundingClientRect(), range = el.offsetHeight - innerHeight; return range > 0 ? clamp(-r.top / range) : 0; };
-const SC = { hero:{t:0, c:-1}, story:{t:0, c:-1} };
+const SC = { hero:{t:0, c:-1} };
 
 /* ---- hero ---- */
 const hero = $('#hero'), hDish = $('#hDish'), hCopy = $('#hCopy'), hDim = $('#hDim'), hVeil = $('#hVeil'), hCue = $('#hCue');
@@ -964,11 +973,25 @@ function drawStory(p){
   if (st !== curStep){ curStep = st; stepsEl.forEach((s, i) => s.classList.toggle('on', i === st)); }
 }
 
+/* één keer automatisch afspelen zodra het in beeld komt – geen scroll-vastzetten, geen herhaling */
+let storyP = 0, storyRaf = 0;
+const STORY_MS = 9000;
+function playStory(){
+  cancelAnimationFrame(storyRaf); $('#replay').classList.remove('show');
+  const t0 = performance.now();
+  (function tick(now){
+    storyP = clamp((now - t0) / STORY_MS); drawStory(storyP);
+    if (storyP < 1) storyRaf = requestAnimationFrame(tick); else $('#replay').classList.add('show');
+  })(t0);
+}
+if (reduced){ storyP = .79; }
+else new IntersectionObserver((es, obs) => { if (es[0].isIntersecting){ obs.disconnect(); playStory(); } }, {threshold:.45}).observe(build);
+$('#replay').onclick = playStory;
+
 /* ---- de lus ---- */
 let raf = 0;
 function measure(){
   SC.hero.t = reduced ? 0 : progressOf(hero);
-  SC.story.t = reduced ? .79 : progressOf(story);
 }
 function frame(){
   raf = 0; let moving = false;
@@ -981,7 +1004,6 @@ function frame(){
     if (v !== o.c || name === 'hero' && (Math.abs(tmx - mx) + Math.abs(tmy - my) > .001)){
       o.c = v;
       if (name === 'hero'){ mx += (tmx - mx) * .08; my += (tmy - my) * .08; drawHero(v); }
-      else drawStory(v);
     }
     if (!done || name === 'hero' && Math.abs(tmx - mx) + Math.abs(tmy - my) > .001) moving = true;
   }
@@ -1187,7 +1209,8 @@ stack.addEventListener('keydown', e => { if (e.key === 'ArrowRight') flick(1); i
 })();
 layoutStack();
 $('#writeReview').href = GOOGLE.schrijfReview;
-$('#readReviews').href = `https://search.google.com/local/reviews?placeid=${GOOGLE.placeId}`;
+$('#readReviews').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`The Pastaking, ${INFO.adres}, ${INFO.plaats}`) + '&query_place_id=' + GOOGLE.placeId;
+$$('[data-tb]').forEach(a => a.href = INFO.thuisbezorgd);
 
 
 /* ================== SCROLL & RESIZE ================== */
@@ -1200,9 +1223,9 @@ addEventListener('scroll', () => {
 }, {passive:true});
 let rT;
 addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
-  sizeHero(); sizeBuild(); layout(); $$('.seg').forEach(placeSeg); measure(); SC.hero.c = SC.story.c = -1; kick(); onManifest();
+  sizeHero(); sizeBuild(); layout(); $$('.seg').forEach(placeSeg); measure(); SC.hero.c = -1; drawStory(storyP); kick(); onManifest();
 }, 80); });
-sizeHero(); sizeBuild(); go(state.i); onHeader(); onManifest(); measure(); kick();
+sizeHero(); sizeBuild(); drawStory(storyP); go(state.i); onHeader(); onManifest(); measure(); kick();
 $('#yr').textContent = new Date().getFullYear();
 </script>
 </body>
