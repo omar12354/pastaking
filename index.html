@@ -71,7 +71,7 @@ header.hdr{position:sticky;top:0;z-index:50;background:rgba(16,18,40,.96);border
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:64px 0 90px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
 .eyebrow{display:inline-block;background:var(--red);color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;padding:7px 16px;margin-bottom:22px}
 .hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.04;font-weight:800;margin-bottom:20px}
 .hero h1 .script{color:var(--red);font-size:1.12em;display:inline-block;transform:rotate(-3deg)}
@@ -84,7 +84,21 @@ header.hdr{position:sticky;top:0;z-index:50;background:rgba(16,18,40,.96);border
 .hero-stats a:hover strong{color:var(--yellow)}
 
 .hero-art{position:relative;display:grid;place-items:center;min-height:540px}
-.hero-glow{position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(220,68,63,.26),transparent 65%)}
+.hero-glow{position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(220,68,63,.32),transparent 65%)}
+/* hero-achtergrond: krijt-tekeningen, ring en zwevende ingrediënten (alleen transform/opacity) */
+.chalk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--cream);opacity:.075}
+.chalk g{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero-spot{position:absolute;right:-10%;top:-20%;width:70%;height:140%;background:radial-gradient(ellipse at 60% 45%,rgba(246,241,231,.06),transparent 60%);pointer-events:none}
+.ring{position:absolute;width:min(560px,100%);aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(246,241,231,.16);animation:spin 120s linear infinite reverse}
+.ring::before{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px solid rgba(246,241,231,.06)}
+.ring::after{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(220,68,63,.18)}
+.floaty{position:absolute;z-index:2;width:74px;height:74px;border-radius:50%;overflow:hidden;border:3px solid var(--cream);box-shadow:0 14px 30px rgba(0,0,0,.45);animation:bob 6s ease-in-out infinite;pointer-events:none}
+.floaty img{width:100%;height:100%;object-fit:cover}
+.floaty.f1{left:4%;top:20%}
+.floaty.f2{right:2%;top:58%;width:62px;height:62px;animation-delay:-2s}
+.floaty.f3{left:12%;bottom:12%;width:54px;height:54px;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
+
 .hero-plate{position:relative;width:min(460px,84vw);aspect-ratio:1;border-radius:50%;box-shadow:0 36px 60px -10px rgba(0,0,0,.6)}
 .hero-plate .spin{position:absolute;inset:0;animation:spin 80s linear infinite;will-change:transform}
 .hero-plate img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(.92) rotate(-20deg);transition:opacity .9s,transform 1.2s var(--ease)}
@@ -299,6 +313,12 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   .hero-plate{width:min(270px,68vw)}
   .crown{width:64px;top:0}
   .steam{display:none}
+  .ring{width:min(360px,92vw)}
+  .ring::after{display:none}
+  .floaty{width:52px;height:52px}
+  .floaty.f2{width:44px;height:44px}
+  .floaty.f3{display:none}
+  .chalk{opacity:.06}
   .tap-hint{bottom:0;font-size:.8rem}
   section{padding:64px 0}
   .build-left{grid-template-columns:1fr}
@@ -339,7 +359,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
 }
 </style>
 </head>
-<body>
+<body id="top">
 
 <header class="hdr">
   <div class="wrap nav">
@@ -360,9 +380,22 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   </div>
 </header>
 
-<main id="top">
+<main>
   <!-- HERO -->
   <section class="hero">
+    <svg class="chalk" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g>
+      <path d="M70 120c40-50 110-40 120 10s-60 80-100 50-20-90 40-80"/><path d="M95 118c20-18 52-14 58 6"/>
+      <path d="M560 70c-30 40-20 90 20 110 40-20 50-70 20-110-12-16-28-16-40 0z"/><path d="M580 180V70"/>
+      <circle cx="1350" cy="120" r="34"/><path d="M1350 86c-6-14 4-24 16-26M1338 90l-12-12M1362 90l12-12"/>
+      <path d="M1250 760l30-170M1268 600l-6 36M1286 604l-6 36M1250 598l-4 34"/><path d="M1246 598c10 20 34 24 44 6"/>
+      <path d="M40 660c30-10 50 10 40 30s-50 10-40-20 60-40 80-10 0 70-50 70"/>
+      <path d="M690 760c24-24 54-24 70 0M700 740c14-10 34-10 48 0"/>
+      <path d="M880 60l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z"/>
+      <path d="M210 470l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>
+      <circle cx="470" cy="760" r="5"/><circle cx="1000" cy="300" r="4"/><circle cx="320" cy="60" r="4"/><circle cx="1400" cy="440" r="5"/>
+      <path d="M1180 210c18-30 52-30 64 0s-30 50-50 30 10-50 40-36"/>
+    </g></svg>
+    <div class="hero-spot"></div>
     <div class="wrap hero-grid">
       <div class="reveal">
         <span class="eyebrow">Verse pasta · Amsterdam</span>
@@ -380,6 +413,10 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
       </div>
       <div class="hero-art">
         <div class="hero-glow"></div>
+        <div class="ring" aria-hidden="true"></div>
+        <div class="floaty f1" aria-hidden="true"><img src="assets/ingredients/tomaat.webp" alt="" width="200" height="200"></div>
+        <div class="floaty f2" aria-hidden="true"><img src="assets/ingredients/garnalen.webp" alt="" width="200" height="200"></div>
+        <div class="floaty f3" aria-hidden="true"><img src="assets/ingredients/spinazie.webp" alt="" width="200" height="200"></div>
         <svg class="steam" viewBox="0 0 160 150" aria-hidden="true"><path d="M50 140c-14-20 14-34 0-56s12-36 2-60"/><path d="M82 140c-14-20 14-34 0-56s12-36 2-60"/><path d="M114 140c-14-20 14-34 0-56s12-36 2-60"/></svg>
         <svg class="crown" viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke="#dc443f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 72 L10 22 L40 46 L60 12 L80 46 L110 22 L102 72 Z"/><path d="M22 84 H98"/></g><g fill="#dc443f"><circle cx="10" cy="18" r="6"/><circle cx="60" cy="8" r="6"/><circle cx="110" cy="18" r="6"/></g></svg>
         <div class="hero-plate"><div class="spin" id="heroBowls"></div></div>
