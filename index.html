@@ -267,13 +267,24 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
 .sheet{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
 .sheet-bg{position:absolute;inset:0;background:rgba(7,8,26,.82);opacity:0;transition:opacity .3s}
 .sheet.open .sheet-bg{opacity:1}
-.sheet-panel{position:relative;width:min(1060px,100%);max-height:min(860px,100%);overflow:auto;overscroll-behavior:contain;border-radius:22px;background:var(--navy);border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.6);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);opacity:0;transform:translateY(20px);transition:opacity .3s,transform .45s var(--ease)}
+.sheet-panel{position:relative;width:min(1100px,100%);max-height:min(860px,100%);overflow:auto;overscroll-behavior:contain;border-radius:22px;background:var(--navy);border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.6);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);opacity:0;transform:translateY(20px);transition:opacity .3s,transform .45s var(--ease)}
 .sheet.open .sheet-panel{opacity:1;transform:none}
 .sheet-x{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,transform .2s}
 .sheet-x:hover{background:var(--red);transform:rotate(90deg)}
 .sheet-x svg{width:18px;height:18px}
-.sheet-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px;background:radial-gradient(circle,rgba(220,68,63,.22),transparent 65%)}
-.zoom-wrap{position:relative;width:100%;max-width:420px}
+.sheet-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 22px;background:radial-gradient(circle,rgba(220,68,63,.22),transparent 65%)}
+.stage{position:relative;width:min(480px,100%);aspect-ratio:1;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;inset:9%;border-radius:50%;border:2px dashed rgba(246,241,231,.12);pointer-events:none}
+.zoom-wrap{position:relative;width:58%}
+.orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;width:86px;margin:-30px 0 0 -43px;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto;opacity:0;transform:scale(.3);transition:transform .7s cubic-bezier(.2,1.45,.4,1) var(--d,0ms),opacity .35s var(--d,0ms)}
+.orbs.in .orb{opacity:1;transform:none}
+.orb .ico{width:60px;height:60px;border-radius:50%;overflow:hidden;border:3px solid var(--cream);box-shadow:0 10px 22px rgba(0,0,0,.45);transition:transform .3s var(--ease),border-color .2s,box-shadow .2s}
+.orb .ico img{width:100%;height:100%;object-fit:cover}
+.orb b{font-size:.72rem;font-weight:800;line-height:1.15;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.orb:hover .ico{transform:scale(1.1)}
+.orb[aria-pressed="true"] .ico{border-color:var(--red);transform:scale(1.16);box-shadow:0 0 0 5px rgba(220,68,63,.35),0 10px 22px rgba(0,0,0,.45)}
+.orb[aria-pressed="true"] b{color:#fff}
 .zoom-wrap::after{content:"";position:absolute;left:10%;right:10%;bottom:-5%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
 .zoom{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;cursor:zoom-in;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transform:translateZ(0)}
 .zoom.on{cursor:zoom-out;touch-action:none;box-shadow:0 0 0 3px var(--cream),0 0 0 8px rgba(220,68,63,.35)}
@@ -286,7 +297,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
 .zoom-hint{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:background .2s,border-color .2s}
 .zoom-hint:hover{border-color:var(--red)}
 .zoom-hint svg{width:16px;height:16px;color:var(--red)}
-.zoom-wrap.ing + .zoom-hint svg{display:none}
+.zoom-hint.back svg{display:none}
 .sheet-body{padding:40px 36px 30px}
 .sheet-body .bar{font-size:.8rem;margin-bottom:10px;padding:7px 14px;border-radius:4px}
 .sheet-body .bar::before{display:none}
@@ -353,9 +364,15 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   .order-grid,.socials-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
     .sheet{padding:0;align-items:end}
-  .sheet-panel{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:94svh}
-  .sheet-visual{padding:26px 40px 4px;gap:12px}
-  .zoom-wrap{max-width:290px}
+  .sheet-panel{grid-template-columns:minmax(0,1fr);border-radius:22px 22px 0 0;max-height:94svh}
+  .sheet-visual{padding:22px 0 4px;gap:10px}
+  .stage{width:100%;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .stage::before{display:none}
+  .zoom-wrap{width:min(290px,74vw)}
+  .orbs{position:static;display:flex;gap:4px;width:100%;min-width:0;overflow-x:auto;padding:12px 16px 6px;justify-content:safe center;scrollbar-width:none;overscroll-behavior-x:contain}
+  .orbs::-webkit-scrollbar{display:none}
+  .orb{position:static;margin:0;flex:none;width:74px;transform:translateY(14px)}
+  .orb .ico{width:54px;height:54px}
   .sheet-body{padding:24px 20px 26px}
 }
 @media (max-width:520px){
@@ -592,7 +609,10 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   <div class="sheet-panel" id="shPanel">
     <button class="sheet-x" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="sheet-visual">
+      <div class="stage" id="stage">
       <div class="zoom-wrap" id="zoomWrap"><div class="zoom" id="zoom"><img id="shImg" alt="" width="1200" height="1200" draggable="false"><img id="ingBig" alt="" width="308" height="308" draggable="false"></div><span class="focus-label" id="focusLabel"></span></div>
+      <div class="orbs" id="orbs"></div>
+      </div>
       <button type="button" class="zoom-hint" id="zoomHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg><span></span></button>
     </div>
     <div class="sheet-body" id="shBody"></div>
@@ -742,9 +762,22 @@ $('#extrasList').innerHTML = EXTRAS.map(x => `<li><span>${esc(x.name)}</span><i>
 /* ================== INGREDIËNTEN-VENSTER ================== */
 const sheet = $('#sheet'), shPanel = $('#shPanel');
 const SH = {i:0, trigger:null, t:0};
+const orbsEl = $('#orbs');
+function renderOrbs(list, animate){
+  const n = list.length, R = 40.5;                   // straal in % van het podium
+  orbsEl.classList.remove('in');
+  orbsEl.innerHTML = list.map((k, i) => {
+    const a = (n === 1 ? 0 : -150 + i * 300 / (n - 1)) * Math.PI / 180;   // onderkant vrij voor het label
+    const x = 50 + Math.sin(a) * R, y = 50 - Math.cos(a) * R;
+    return `<button type="button" class="orb" data-k="${k}" aria-pressed="${k === SH.ing}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--d:${animate ? 120 + i * 70 : 0}ms" aria-label="Bekijk ${ING[k].name}"><span class="ico"><img src="${ingSrc(k)}" alt="" width="308" height="308"></span><b>${ING[k].name}</b></button>`;
+  }).join('');
+  if (animate && !reduced){ void orbsEl.offsetWidth; requestAnimationFrame(() => orbsEl.classList.add('in')); }
+  else { orbsEl.querySelectorAll('.orb').forEach(o => o.style.transition = 'none'); orbsEl.classList.add('in'); requestAnimationFrame(() => orbsEl.querySelectorAll('.orb').forEach(o => o.style.transition = '')); }
+}
 function fillSheet(){
   const d = PASTAS[SH.i], prot = state.prot[d.id] || 'kip';
   const img = $('#shImg'); img.src = plateSrc(d, prot); img.alt = d.name; zReset();
+  renderOrbs(ingList(d, prot), SH.anim); SH.anim = false;
   const pv = PASTAS[(SH.i - 1 + N) % N], nx = PASTAS[(SH.i + 1) % N];
   $('#shBody').innerHTML = `
     <span class="bar">${d.tag ? esc(d.tag) : 'Pasta ' + (SH.i + 1)}</span>
@@ -810,13 +843,15 @@ function showIng(k){
   SH.ing = k;
   if (k){ zReset(); ingBig.src = ingSrc(k); ingBig.alt = ING[k].name; focusLabel.textContent = ING[k].name; }
   zoomEl.classList.toggle('ing', !!k); zWrap.classList.toggle('ing', !!k);
-  $$('.ing-btn', sheet).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  zHint.querySelector('span').textContent = k ? '← Terug naar de pasta' : hintTxt();
+  $$('.ing-btn, .orb', sheet).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  const ob = k && orbsEl.querySelector(`.orb[data-k="${k}"]`);
+  if (ob && orbsEl.scrollWidth > orbsEl.clientWidth) orbsEl.scrollTo({left: ob.offsetLeft - (orbsEl.clientWidth - ob.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth'});
+  zHint.querySelector('span').textContent = k ? '← Terug naar de pasta' : hintTxt(); zHint.classList.toggle('back', !!k);
   // op de telefoon staat de foto boven de lijst: schuif terug zodat je 'm ziet
   if (k){ const r = zoomEl.getBoundingClientRect(), pr = shPanel.getBoundingClientRect(); if (r.top < pr.top) shPanel.scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'}); }
 }
 function openSheet(i){
-  clearTimeout(SH.t); SH.i = i; SH.ing = null; SH.trigger = document.activeElement; fillSheet(); showIng(null);
+  clearTimeout(SH.t); SH.i = i; SH.ing = null; SH.anim = true; SH.trigger = document.activeElement; fillSheet(); showIng(null);
   sheet.hidden = false; document.documentElement.classList.add('locked'); document.body.dataset.sheet = '1';
   shPanel.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
@@ -828,11 +863,11 @@ function closeSheet(){
   SH.t = setTimeout(() => { sheet.hidden = true; document.documentElement.classList.remove('locked'); }, reduced ? 0 : 320);
   SH.trigger?.focus?.({preventScroll:true});
 }
-function stepSheet(dir){ SH.i = (SH.i + dir + N) % N; SH.ing = null; fillSheet(); showIng(null); shPanel.classList.remove('swap'); void shPanel.offsetWidth; shPanel.classList.add('swap'); shPanel.scrollTop = 0; }
+function stepSheet(dir){ SH.i = (SH.i + dir + N) % N; SH.ing = null; SH.anim = true; fillSheet(); showIng(null); shPanel.classList.remove('swap'); void shPanel.offsetWidth; shPanel.classList.add('swap'); shPanel.scrollTop = 0; }
 sheet.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return closeSheet();
   const nav = e.target.closest('[data-nav]'); if (nav) return stepSheet(+nav.dataset.nav);
-  const ib = e.target.closest('.ing-btn'); if (ib) return showIng(SH.ing === ib.dataset.k ? null : ib.dataset.k);
+  const ib = e.target.closest('.ing-btn, .orb'); if (ib) return showIng(SH.ing === ib.dataset.k ? null : ib.dataset.k);
   const c = e.target.closest('.chip'); if (!c) return;
   const g = c.parentElement.dataset.g, d = PASTAS[SH.i];
   if (g === 'size'){ state.size = c.dataset.v; $$('#sizeSwitch button').forEach(x => x.setAttribute('aria-pressed', x.dataset.size === state.size)); $$('[data-price]').forEach(el => el.innerHTML = priceSup(PASTAS[+el.dataset.price][state.size])); }
