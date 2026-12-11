@@ -232,7 +232,8 @@ a.order:hover{border-color:var(--red);transform:translateY(-3px)}
 .score{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;padding:10px 18px 10px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.04);transition:border-color .2s,transform .2s}
 .score:hover{border-color:var(--yellow);transform:translateY(-2px)}
 .score .g{width:44px;height:44px;border-radius:50%;background:#fff;color:#4285f4;display:grid;place-items:center;font-weight:900;font-size:1.5rem;flex:none}
-.score b{display:block;font-size:1.1rem;font-weight:800}
+.score b{display:flex;align-items:center;gap:8px;font-size:1.6rem;font-weight:900;line-height:1.1}
+.score b .st{color:var(--yellow);font-size:1rem;letter-spacing:2px}
 .score small{color:var(--muted);font-size:.85rem}
 .score:hover small{color:var(--yellow)}
 .rev-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--red) transparent;overscroll-behavior-x:contain}
@@ -433,7 +434,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
         <div class="hero-stats">
           <div><strong>9</strong><span>Pasta's</span></div>
           <div><strong>v.a. €10,95</strong><span>Per bak</span></div>
-          <a href="#info"><strong>7/7</strong><span>Elke dag open</span></a>
+          <a id="gStat" target="_blank" rel="noopener"><strong>4,9 ★</strong><span>Google</span></a>
         </div>
       </div>
       <div class="hero-art">
@@ -564,7 +565,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
           <span class="bar">Reviews</span>
           <h2 class="sec-title">Wat onze gasten <span class="script">zeggen</span></h2>
         </div>
-        <a class="score" id="gScore" target="_blank" rel="noopener"><span class="g" aria-hidden="true">G</span><div><b>Google reviews</b><small>Echte reviews van onze gasten op Google ↗</small></div></a>
+        <a class="score" id="gScore" target="_blank" rel="noopener"><span class="g" aria-hidden="true">G</span><div><b>4,9 <span class="st" aria-hidden="true">★★★★★</span></b><small>29 Google reviews ↗</small></div></a>
       </div>
       <div class="rev-track reveal" id="revTrack" tabindex="0" aria-label="Reviews, veeg of scroll opzij"></div>
       <div class="rev-cta">
@@ -626,12 +627,12 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
    ===================================================================== */
 const INFO = {
   adres: 'Johan Cruijff Boulevard 300',
-  plaats: '1101 DS Amsterdam',
+  plaats: '1101 DL Amsterdam',
   telefoon: '',            // bv. '06 12345678'  (leeg = niet tonen)
   whatsapp: '',            // bv. '31612345678'  (leeg = niet tonen)
   thuisbezorgd: 'https://www.thuisbezorgd.nl/menu/the-pastaking',
   // ['open','dicht'] per dag, of 'gesloten'
-  tijden: {ma:['13:00','22:00'], di:['13:00','22:00'], wo:['13:00','22:00'], do:['13:00','22:00'], vr:['13:00','22:00'], za:['13:00','22:00'], zo:['13:00','22:00']},
+  tijden: {ma:['12:00','22:00'], di:['12:00','22:00'], wo:['12:00','22:00'], do:['12:00','22:00'], vr:['12:00','22:00'], za:['12:00','22:00'], zo:['12:00','22:00']},
   tijdenNotitie: 'Op feestdagen kunnen de tijden afwijken.',
 };
 const GOOGLE = {
@@ -965,7 +966,7 @@ $('#orderGrid').innerHTML = [
 /* ================== REVIEWS ================== */
 $('#revTrack').innerHTML = REVIEWS.map(r => `<figure class="rcard"><span class="st" aria-label="5 sterren">★★★★★</span><q>${esc(r.tekst)}</q><footer><span><b>${esc(r.naam)}</b> · ${esc(r.datum)}</span><span>Google</span></footer></figure>`).join('');
 $('#writeReview').href = GOOGLE.schrijfReview;
-$('#readReviews').href = $('#gScore').href = GOOGLE.maps;
+$('#readReviews').href = $('#gScore').href = $('#gStat').href = GOOGLE.maps;
 $$('[data-tb]').forEach(a => a.href = INFO.thuisbezorgd);
 
 /* ================== VERSCHIJNEN BIJ SCROLLEN ================== */
