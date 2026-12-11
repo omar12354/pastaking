@@ -93,11 +93,15 @@ header.hdr{position:sticky;top:0;z-index:50;background:rgba(16,18,40,.96);border
 .ring{position:absolute;width:min(560px,100%);aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(246,241,231,.16);animation:spin 120s linear infinite reverse}
 .ring::before{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px solid rgba(246,241,231,.06)}
 .ring::after{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(220,68,63,.18)}
-.floaty{position:absolute;z-index:2;width:74px;height:74px;border-radius:50%;overflow:hidden;border:3px solid var(--cream);box-shadow:0 14px 30px rgba(0,0,0,.45);animation:bob 6s ease-in-out infinite;pointer-events:none}
-.floaty img{width:100%;height:100%;object-fit:cover}
+.floaty{position:absolute;z-index:2;width:74px;animation:bob 6s ease-in-out infinite;pointer-events:none;text-align:center}
+.floaty .ph{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--cream);box-shadow:0 14px 30px rgba(0,0,0,.45);background:var(--navy)}
+.floaty img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .45s var(--ease)}
+.floaty .lbl{display:inline-block;margin-top:6px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(16,18,40,.85);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap;transition:opacity .35s}
+.floaty.swap img{opacity:0;transform:scale(.7)}
+.floaty.swap .lbl{opacity:0}
 .floaty.f1{left:4%;top:20%}
-.floaty.f2{right:2%;top:58%;width:62px;height:62px;animation-delay:-2s}
-.floaty.f3{left:12%;bottom:12%;width:54px;height:54px;animation-delay:-4s}
+.floaty.f2{right:2%;top:56%;width:64px;animation-delay:-2s}
+.floaty.f3{left:10%;bottom:10%;width:58px;animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
 
 .hero-plate{position:relative;z-index:1;width:min(460px,84vw);aspect-ratio:1}
@@ -273,8 +277,15 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
 .sheet-x{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,transform .2s}
 .sheet-x:hover{background:var(--red);transform:rotate(90deg)}
 .sheet-x svg{width:18px;height:18px}
-.sheet-visual{display:grid;place-items:center;padding:40px;background:radial-gradient(circle,rgba(220,68,63,.22),transparent 65%)}
-.sheet-visual img{width:100%;max-width:400px;filter:drop-shadow(0 30px 36px rgba(0,0,0,.55))}
+.sheet-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px;background:radial-gradient(circle,rgba(220,68,63,.22),transparent 65%)}
+.zoom-wrap{position:relative;width:100%;max-width:420px}
+.zoom-wrap::after{content:"";position:absolute;left:10%;right:10%;bottom:-5%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.zoom{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;cursor:zoom-in;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transform:translateZ(0)}
+.zoom.on{cursor:zoom-out;touch-action:none;box-shadow:0 0 0 3px var(--cream),0 0 0 8px rgba(220,68,63,.35)}
+.zoom img{width:100%;height:100%;transform-origin:50% 50%;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+.zoom-hint{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);transition:background .2s,border-color .2s}
+.zoom-hint:hover{border-color:var(--red)}
+.zoom-hint svg{width:16px;height:16px;color:var(--red)}
 .sheet-body{padding:40px 36px 30px}
 .sheet-body .bar{font-size:.8rem;margin-bottom:10px;padding:7px 14px;border-radius:4px}
 .sheet-body .bar::before{display:none}
@@ -317,9 +328,11 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   .steam{display:none}
   .ring{width:min(360px,92vw)}
   .ring::after{display:none}
-  .floaty{width:52px;height:52px}
-  .floaty.f2{width:44px;height:44px}
-  .floaty.f3{display:none}
+  .floaty{width:54px}
+  .floaty.f1{left:3%;top:22%}
+  .floaty.f2{right:3%;top:50%;width:50px}
+  .floaty.f3{left:6%;bottom:14%;width:46px}
+  .floaty .lbl{font-size:.6rem;padding:2px 6px}
   .tap-hint{bottom:0;font-size:.8rem}
   section{padding:64px 0}
   .build-left{grid-template-columns:1fr}
@@ -334,8 +347,8 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   .foot-grid{grid-template-columns:1fr 1fr}
     .sheet{padding:0;align-items:end}
   .sheet-panel{grid-template-columns:1fr;border-radius:22px 22px 0 0;max-height:94svh}
-  .sheet-visual{padding:30px 60px 0}
-  .sheet-visual img{max-width:260px}
+  .sheet-visual{padding:26px 40px 4px;gap:12px}
+  .zoom-wrap{max-width:290px}
   .sheet-body{padding:24px 20px 26px}
 }
 @media (max-width:520px){
@@ -402,13 +415,13 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
       <div class="hero-art">
         <div class="hero-glow"></div>
         <div class="ring" aria-hidden="true"></div>
-        <div class="floaty f1" aria-hidden="true"><img src="assets/ingredients/tomaat.webp" alt="" width="200" height="200"></div>
-        <div class="floaty f2" aria-hidden="true"><img src="assets/ingredients/garnalen.webp" alt="" width="200" height="200"></div>
-        <div class="floaty f3" aria-hidden="true"><img src="assets/ingredients/spinazie.webp" alt="" width="200" height="200"></div>
+        <div class="floaty f1" aria-hidden="true"><div class="ph"><img alt="" width="200" height="200"></div><span class="lbl"></span></div>
+        <div class="floaty f2" aria-hidden="true"><div class="ph"><img alt="" width="200" height="200"></div><span class="lbl"></span></div>
+        <div class="floaty f3" aria-hidden="true"><div class="ph"><img alt="" width="200" height="200"></div><span class="lbl"></span></div>
         <svg class="steam" viewBox="0 0 160 150" aria-hidden="true"><path d="M50 140c-14-20 14-34 0-56s12-36 2-60"/><path d="M82 140c-14-20 14-34 0-56s12-36 2-60"/><path d="M114 140c-14-20 14-34 0-56s12-36 2-60"/></svg>
         <svg class="crown" viewBox="0 0 120 90" aria-hidden="true"><g fill="none" stroke="#dc443f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 72 L10 22 L40 46 L60 12 L80 46 L110 22 L102 72 Z"/><path d="M22 84 H98"/></g><g fill="#dc443f"><circle cx="10" cy="18" r="6"/><circle cx="60" cy="8" r="6"/><circle cx="110" cy="18" r="6"/></g></svg>
         <div class="hero-plate"><div class="spin" id="heroBowls"></div></div>
-        <button class="tap-hint" id="heroHint" type="button"><span class="dot"></span>Bekijk wat er in de <b id="heroName">Carbonara</b> zit</button>
+        <button class="tap-hint" id="heroHint" type="button"><span class="dot"></span>Tik en zoom in op de <b id="heroName">Carbonara</b></button>
       </div>
     </div>
   </section>
@@ -577,7 +590,10 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   <div class="sheet-bg" data-close></div>
   <div class="sheet-panel" id="shPanel">
     <button class="sheet-x" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="sheet-visual"><img id="shImg" alt="" width="1200" height="1200"></div>
+    <div class="sheet-visual">
+      <div class="zoom-wrap"><div class="zoom" id="zoom"><img id="shImg" alt="" width="1200" height="1200" draggable="false"></div></div>
+      <button type="button" class="zoom-hint" id="zoomHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg><span></span></button>
+    </div>
     <div class="sheet-body" id="shBody"></div>
   </div>
 </div>
@@ -684,7 +700,20 @@ const HERO = ['carbonara', 'cajun', 'mix', 'pesto', 'crispy', 'salmone'].map(id 
 $('#heroBowls').innerHTML = HERO.map((i, n) => `<img src="${plateSrc(PASTAS[i], 'garnalen')}" alt="" width="1200" height="1200" ${n ? '' : 'class="on" fetchpriority="high"'} decoding="async">`).join('');
 let heroN = 0;
 const heroImgs = $$('#heroBowls img');
-function heroShow(n){ const im = heroImgs[n]; if (!im.complete || !im.naturalWidth) return; heroN = n; heroImgs.forEach((im, k) => im.classList.toggle('on', k === n)); $('#heroName').textContent = PASTAS[HERO[n]].name; }
+/* de 3 zwevende ingrediënten horen altijd bij de pasta die je ziet */
+const FLOAT = $$('.floaty');
+const heroIngs = i => { const d = PASTAS[i]; return [...d.tops.map(t => t === 'PROT' ? 'garnalen' : t).filter(t => t !== 'cajun'), d.sauce, 'pasta'].slice(0, 3); };
+HERO.forEach(i => heroIngs(i).forEach(k => { new Image().src = ingSrc(k); }));   // vooraf laden: wisselen zonder flits
+function setFloaties(i, animate){
+  heroIngs(i).forEach((k, n) => {
+    const f = FLOAT[n], put = () => { f.querySelector('img').src = ingSrc(k); f.querySelector('.lbl').textContent = ING[k].name; };
+    if (!animate){ put(); return; }
+    f.classList.add('swap');
+    setTimeout(() => { put(); f.classList.remove('swap'); }, 380);
+  });
+}
+setFloaties(HERO[0], false);
+function heroShow(n){ const im = heroImgs[n]; if (!im.complete || !im.naturalWidth) return; heroN = n; heroImgs.forEach((im, k) => im.classList.toggle('on', k === n)); $('#heroName').textContent = PASTAS[HERO[n]].name; setFloaties(HERO[n], true); }
 if (!reduced) setInterval(() => { if (!document.hidden && document.body.dataset.sheet !== '1') heroShow((heroN + 1) % HERO.length); }, 5000);
 $('#heroHint').onclick = () => openSheet(HERO[heroN]);
 $('.hero-plate').addEventListener('click', () => openSheet(HERO[heroN]));
@@ -696,7 +725,7 @@ function renderMenu(){
     ${d.tag ? `<span class="tag">${d.tag}</span>` : ''}
     <div class="mini"><img src="${plateSrc(d, state.prot[d.id] || 'kip', true)}" alt="" width="520" height="520" loading="lazy" decoding="async"></div>
     <h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p>
-    <span class="look">Bekijk ingrediënten</span>
+    <span class="look">Zoom in op ingrediënten</span>
     <div class="row"><span class="price" data-price="${i}">${priceSup(d[state.size])}</span><span class="arrowc">${ARROW}</span></div></button>`).join('');
 }
 renderMenu();
@@ -714,7 +743,7 @@ const sheet = $('#sheet'), shPanel = $('#shPanel');
 const SH = {i:0, trigger:null, t:0};
 function fillSheet(){
   const d = PASTAS[SH.i], prot = state.prot[d.id] || 'kip';
-  const img = $('#shImg'); img.src = plateSrc(d, prot); img.alt = d.name;
+  const img = $('#shImg'); img.src = plateSrc(d, prot); img.alt = d.name; zReset();
   const pv = PASTAS[(SH.i - 1 + N) % N], nx = PASTAS[(SH.i + 1) % N];
   $('#shBody').innerHTML = `
     <span class="bar">${d.tag ? esc(d.tag) : 'Pasta ' + (SH.i + 1)}</span>
@@ -730,6 +759,48 @@ function fillSheet(){
     <p class="sheet-tip"><b>Iets toevoegen?</b> Wat jij wilt, is mogelijk – vraag het gerust bij je bestelling.</p>
     <div class="sheet-nav"><button type="button" data-nav="-1">← ${esc(pv.name)}</button><button type="button" data-nav="1">${esc(nx.name)} →</button></div>`;
 }
+const zoomEl = $('#zoom'), zImg = $('#shImg'), zHint = $('#zoomHint');
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const Z = {on:false, s:1, ts:1, x:.5, y:.5, tx:.5, ty:.5, raf:0, down:null, moved:false, MAX:2.6};
+const hintTxt = () => Z.on ? (canHover ? 'Beweeg om rond te kijken' : 'Sleep om te kijken · tik om terug')
+                           : (canHover ? 'Beweeg over de pasta om in te zoomen' : 'Tik op de pasta om in te zoomen');
+function zTick(){
+  Z.s += (Z.ts - Z.s) * .18; Z.x += (Z.tx - Z.x) * .22; Z.y += (Z.ty - Z.y) * .22;
+  const tx = (Z.x - .5) * (1 - Z.s) * 100, ty = (Z.y - .5) * (1 - Z.s) * 100;
+  zImg.style.transform = `translate(${tx.toFixed(3)}%,${ty.toFixed(3)}%) scale(${Z.s.toFixed(4)})`;
+  const still = Math.abs(Z.ts - Z.s) < .002 && Math.abs(Z.tx - Z.x) < .0005 && Math.abs(Z.ty - Z.y) < .0005;
+  if (still){ Z.raf = 0; if (!Z.on){ Z.s = 1; zImg.style.transform = ''; } } else Z.raf = requestAnimationFrame(zTick);
+}
+const zKick = () => { if (!Z.raf) Z.raf = requestAnimationFrame(zTick); };
+function zPoint(e){ const r = zoomEl.getBoundingClientRect(); Z.tx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); Z.ty = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); }
+function zSet(on){ Z.on = on; Z.ts = on ? Z.MAX : 1; if (!on){ Z.tx = .5; Z.ty = .5; } zoomEl.classList.toggle('on', on); zHint.querySelector('span').textContent = hintTxt(); if (reduced){ Z.s = Z.ts; Z.x = Z.tx; Z.y = Z.ty; } zKick(); }
+function zReset(){ Z.on = false; Z.s = Z.ts = 1; Z.x = Z.y = Z.tx = Z.ty = .5; cancelAnimationFrame(Z.raf); Z.raf = 0; zImg.style.transform = ''; zoomEl.classList.remove('on'); zHint.querySelector('span').textContent = hintTxt(); }
+if (canHover){
+  zoomEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse'){ zPoint(e); Z.x = Z.tx; Z.y = Z.ty; zSet(true); } });
+  zoomEl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') zSet(false); });
+}
+zoomEl.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse'){ if (Z.on){ zPoint(e); zKick(); } return; }
+  if (!Z.on || !Z.down) return;
+  if (Math.hypot(e.clientX - Z.down.x, e.clientY - Z.down.y) > 6) Z.moved = true;
+  zPoint(e); zKick();
+});
+zoomEl.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  Z.down = {x:e.clientX, y:e.clientY}; Z.moved = false;
+  if (Z.on){ zoomEl.setPointerCapture(e.pointerId); }
+});
+zoomEl.addEventListener('pointerup', e => {
+  if (e.pointerType === 'mouse'){ zPoint(e); zSet(!Z.on); return; }
+  if (!Z.down) return;
+  const tap = !Z.moved && Math.hypot(e.clientX - Z.down.x, e.clientY - Z.down.y) < 10;
+  Z.down = null;
+  if (!tap) return;
+  if (Z.on) zSet(false); else { zPoint(e); Z.x = Z.tx; Z.y = Z.ty; zSet(true); }
+});
+zoomEl.addEventListener('pointercancel', () => { Z.down = null; });
+zHint.addEventListener('click', () => { if (Z.on) zSet(false); else { Z.tx = Z.ty = Z.x = Z.y = .5; zSet(true); } });
+zReset();
 function openSheet(i){
   clearTimeout(SH.t); SH.i = i; SH.trigger = document.activeElement; fillSheet();
   sheet.hidden = false; document.documentElement.classList.add('locked'); document.body.dataset.sheet = '1';
