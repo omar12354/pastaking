@@ -207,6 +207,14 @@ section{padding:90px 0;position:relative;scroll-margin-top:84px}
 .p-where{grid-column:span 7;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:0}
 .p-where > div:first-child{padding:28px}
 .p-order{grid-column:span 12}
+.p-contact{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.p-contact p{color:var(--muted);max-width:52ch}
+.mail-big{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-weight:800;font-size:clamp(.98rem,4.3vw,1.15rem);color:var(--cream,#f4efe6);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px;max-width:100%}
+.mail-big:hover{color:var(--yellow)}
+.mail-big svg{width:22px;height:22px;flex:none;color:var(--red)}
+.contact-cards{display:grid;gap:12px}
+.halal{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(46,160,90,.14);border:1px solid rgba(46,160,90,.45);color:#bfe8cd;font-weight:700;font-size:.85rem}
+.halal i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#2ea05a;color:#fff;display:grid;place-items:center;font-size:.8rem}
 .hours{list-style:none}
 .hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .hours li:last-child{border:0}
@@ -255,7 +263,7 @@ a.order:hover{border-color:var(--red);transform:translateY(-3px)}
 .social small{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
 .social b{font-size:1.02rem;word-break:break-all}
 footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inset-bottom));border-top:4px solid var(--red);margin-top:40px}
-.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px;align-items:start}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr 1fr;gap:30px;align-items:start}
 .foot img{height:90px;width:auto}
 .foot h4{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 .foot p,.foot li{color:var(--muted);font-size:.9rem;list-style:none}
@@ -359,7 +367,8 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   .build-preview{position:static;order:-1}
   .build-preview .pv{width:170px;height:170px;margin:auto}
   .bon{position:static}
-  .p-hours,.p-where,.p-order{grid-column:span 12}
+  .p-hours,.p-where,.p-order,.p-contact{grid-column:span 12}
+  .p-contact{grid-template-columns:1fr}
   .p-where{grid-template-columns:1fr}
   .map{min-height:260px}
   .order-grid,.socials-grid{grid-template-columns:1fr}
@@ -377,6 +386,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
   .sheet-body{padding:24px 20px 26px}
 }
 @media (max-width:520px){
+  .eb-city{display:none}
   .ings,.menu-grid{grid-template-columns:1fr}
   .hero-stats{gap:22px}
   .switch button{padding:9px 16px}
@@ -424,7 +434,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
     <div class="hero-spot"></div>
     <div class="wrap hero-grid">
       <div class="reveal">
-        <span class="eyebrow">Verse pasta · Amsterdam</span>
+        <span class="eyebrow">Verse pasta · 100% halal<span class="eb-city"> · Amsterdam</span></span>
         <h1>Romig, rijk gevuld &amp; <span class="script">koninklijk</span> lekker.</h1>
         <p class="lead">Bij The Pasta King komt jouw fantasie tot leven: een flinke bak pasta, vers voor je klaargemaakt. En wat jij wilt toevoegen, is mogelijk. Tik op een bak en bekijk wat erin zit.</p>
         <div class="cta">
@@ -458,7 +468,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
         <div class="reveal">
           <span class="bar">Pasta's</span>
           <h2 class="sec-title">Het menu van de <span class="script">koning</span></h2>
-          <p class="sec-sub">Tik op een bak om alle ingrediënten te zien. Kies je formaat en zie meteen de prijs.</p>
+          <p class="sec-sub">Tik op een bak om alle ingrediënten te zien. Kies je formaat en zie meteen de prijs. Alles is 100% halal.</p>
         </div>
         <div class="switch reveal" id="sizeSwitch" role="group" aria-label="Formaat">
           <button type="button" data-size="klein" aria-pressed="true">Klein</button>
@@ -530,7 +540,7 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
     <div class="wrap">
       <div class="reveal">
         <span class="bar">Info</span>
-        <h2 class="sec-title">Tijden, adres &amp; bestellen</h2>
+        <h2 class="sec-title">Tijden, adres &amp; contact</h2>
         <p class="sec-sub">Alles wat je moet weten voordat je trek krijgt.</p>
       </div>
       <div class="info-grid">
@@ -552,6 +562,18 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
           <h3>Bestellen</h3>
           <p class="small-note" style="margin:-6px 0 18px">Via deze website kun je niet bestellen. Zo doe je het wel:</p>
           <div class="order-grid" id="orderGrid"></div>
+        </div>
+        <div class="panel p-contact reveal" id="contact">
+          <div>
+            <h3>Contact &amp; catering</h3>
+            <p>Heb je een vraag, of wil je The Pasta King laten komen voor een feest, verjaardag of bedrijfsevent? Stuur ons een mailtje, dan denken we graag met je mee.</p>
+            <a class="mail-big" href="mailto:The.pastaking@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>The.pastaking@outlook.com</a>
+            <div><span class="halal"><i>✓</i>Alles bij ons is 100% halal</span></div>
+          </div>
+          <div class="contact-cards">
+            <a class="order" href="mailto:The.pastaking@outlook.com?subject=Vraag%20aan%20The%20Pasta%20King"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Stel je vraag</b><span>Over het menu, allergenen of iets anders.</span></div></a>
+            <a class="order" href="mailto:The.pastaking@outlook.com?subject=Catering%20aanvraag&amp;body=Datum%3A%0AAantal%20personen%3A%0ALocatie%3A%0AWensen%3A%0A"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Catering aanvragen</b><span>Vertel ons de datum, het aantal personen en de locatie.</span></div></a>
+          </div>
         </div>
       </div>
     </div>
@@ -598,9 +620,10 @@ footer.foot{background:var(--navy);padding:50px 0 calc(32px + env(safe-area-inse
       <div><img src="assets/logo-transparant.png" alt="The Pasta King" width="297" height="358" loading="lazy"></div>
       <div><h4>Adres</h4><p id="footAddr"></p></div>
       <div><h4>Openingstijden</h4><p id="footHours"></p></div>
-      <div><h4>Snel naar</h4><ul><li><a href="#menu">Menu</a></li><li><a href="#samenstellen">Samenstellen</a></li><li><a href="#info">Info &amp; route</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+      <div><h4>Contact</h4><p><a href="mailto:The.pastaking@outlook.com">The.pastaking@outlook.com</a><br>Vragen en catering</p></div>
+      <div><h4>Snel naar</h4><ul><li><a href="#menu">Menu</a></li><li><a href="#samenstellen">Samenstellen</a></li><li><a href="#info">Info &amp; route</a></li><li><a href="#contact">Contact &amp; catering</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="yr"></span> The Pasta King · Alle prijzen in euro's, incl. btw.</span><a href="#top">↑ Naar boven</a></div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> The Pasta King · 100% halal · Alle prijzen in euro's, incl. btw.</span><a href="#top">↑ Naar boven</a></div>
   </div>
 </footer>
 
