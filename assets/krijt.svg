@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="760" viewBox="0 0 760 760">
+  <g fill="none" stroke="#f6f1e7" stroke-opacity=".075" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- spaghetti-sliert -->
+    <path d="M60 110c40-50 110-40 120 10s-60 80-100 50-20-90 40-80"/><path d="M85 108c20-18 52-14 58 6"/>
+    <!-- basilicumblad -->
+    <path d="M420 60c-30 40-20 90 20 110 40-20 50-70 20-110-12-16-28-16-40 0z"/><path d="M440 170V60"/>
+    <!-- tomaat -->
+    <circle cx="660" cy="150" r="34"/><path d="M660 116c-6-14 4-24 16-26M648 120l-12-12M672 120l12-12"/>
+    <!-- vork -->
+    <path d="M560 700l30-170M578 540l-6 36M596 544l-6 36M560 538l-4 34"/><path d="M556 538c10 20 34 24 44 6"/>
+    <!-- krul -->
+    <path d="M40 560c30-10 50 10 40 30s-50 10-40-20 60-40 80-10 0 70-50 70"/>
+    <!-- stoom/bord -->
+    <path d="M250 700c24-24 54-24 70 0M260 680c14-10 34-10 48 0"/>
+    <!-- sterren -->
+    <path d="M300 300l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z"/>
+    <path d="M700 420l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>
+    <path d="M150 380l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/>
+    <!-- kroontje -->
+    <path d="M470 400l-6-30 18 14 12-20 12 20 18-14-6 30z"/><path d="M466 412h60"/>
+    <!-- farfalle -->
+    <path d="M200 520l30 16-30 16zM260 520l-30 16 30 16z"/>
+    <!-- penne -->
+    <path d="M380 560l40-24 12 20-40 24z"/><path d="M392 580l-6-10M404 572l-6-10M416 566l-6-10"/>
+    <!-- puntjes -->
+    <circle cx="350" cy="140" r="4"/><circle cx="600" cy="300" r="4"/><circle cx="110" cy="260" r="5"/><circle cx="720" cy="620" r="4"/><circle cx="330" cy="430" r="3"/>
+  </g>
+</svg>
